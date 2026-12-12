@@ -1,153 +1,634 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mosh Burger | Menü</title>
-<meta name="claude:search" content="Mosh Burger restoranının menü sitesi. Burgerler, sandviçler, tostlar, ana yemekler, başlangıçlar ve içecekler kategorilere ayrılmış, fiyatlarıyla listelenir. Sarı ve koyu gri renklerle fast food menü tahtası görünümünde. Yalova Çınarcık’ta 24 saat açık bir hamburgerci sitesi.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Figtree:wght@400;500;700&display=swap">
-<style>
-:root{
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-  --bg:#fafaf6; --ink:#1d1d1b; --mute:#5e5d57; --line:#cfcdc2; --card:#fff;
-  --yellow:#ffc42e; --on-yellow:#1d1d1b; --red:#d9402b;
-  --display:"Archivo Black","Arial Black",Impact,sans-serif;
-  --body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#151513;--ink:#f4f2ea;--mute:#a9a79c;--line:#3a3935;--card:#1e1e1b}
-}
-:root[data-theme="dark"]{--bg:#151513;--ink:#f4f2ea;--mute:#a9a79c;--line:#3a3935;--card:#1e1e1b}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.5}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--yellow);z-index:30}
-a{color:inherit}
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Mosh Burger | Menü</title>
+    <meta
+      name="claude:search"
+      content="Mosh Burger restoranının menü sitesi. Burgerler, sandviçler, tostlar, ana yemekler, başlangıçlar ve içecekler kategorilere ayrılmış, fiyatlarıyla listelenir. Sarı ve koyu gri renklerle fast food menü tahtası görünümünde. Yalova Çınarcık’ta 24 saat açık bir hamburgerci sitesi."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Figtree:wght@400;500;700&display=swap"
+    />
+    <style>
+      :root {
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        --bg: #fafaf6;
+        --ink: #1d1d1b;
+        --mute: #5e5d57;
+        --line: #cfcdc2;
+        --card: #fff;
+        --yellow: #ffc42e;
+        --on-yellow: #1d1d1b;
+        --red: #d9402b;
+        --display: "Archivo Black", "Arial Black", Impact, sans-serif;
+        --body:
+          "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #151513;
+          --ink: #f4f2ea;
+          --mute: #a9a79c;
+          --line: #3a3935;
+          --card: #1e1e1b;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #151513;
+        --ink: #f4f2ea;
+        --mute: #a9a79c;
+        --line: #3a3935;
+        --card: #1e1e1b;
+      }
+      html {
+        scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 64px);
+        scroll-behavior: smooth;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: inherit;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--body);
+        line-height: 1.5;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0 0 auto;
+        height: env(safe-area-inset-top, 0px);
+        background: var(--yellow);
+        z-index: 30;
+      }
+      a {
+        color: inherit;
+      }
 
-.hero{background:var(--yellow);color:var(--on-yellow);padding:clamp(28px,6vw,64px) clamp(18px,5vw,56px) clamp(28px,5vw,48px);display:grid;gap:24px;grid-template-columns:1fr auto;align-items:end}
-.hero h1{font-family:var(--display);font-size:clamp(3.2rem,13vw,8.5rem);line-height:.86;margin:0;letter-spacing:-.02em}
-.hero h1 span{display:block;font-size:.4em;letter-spacing:.32em;margin-top:.35em;font-family:var(--body);font-weight:700}
-.hero p{margin:18px 0 0;font-size:clamp(1.05rem,2.6vw,1.5rem);font-weight:500;max-width:30ch}
-.sign{background:var(--ink);color:var(--yellow);font-family:var(--display);font-size:clamp(2.4rem,9vw,5.5rem);line-height:1;padding:.14em .3em .18em;border-radius:14px;transform:rotate(-4deg);white-space:nowrap;box-shadow:6px 6px 0 rgba(0,0,0,.25)}
-.sign small{display:block;font-family:var(--body);font-weight:700;font-size:.2em;text-align:center;letter-spacing:.04em;color:var(--on-yellow);background:var(--yellow);margin:.4em -.9em -.2em;padding:.3em 0;border-radius:0 0 10px 10px;display:none}
-@media(max-width:560px){.hero{grid-template-columns:1fr}.sign{justify-self:start}}
+      .hero {
+        background: var(--yellow);
+        color: var(--on-yellow);
+        padding: clamp(28px, 6vw, 64px) clamp(18px, 5vw, 56px)
+          clamp(28px, 5vw, 48px);
+        display: grid;
+        gap: 24px;
+        grid-template-columns: 1fr auto;
+        align-items: end;
+      }
+      .hero h1 {
+        font-family: var(--display);
+        font-size: clamp(3.2rem, 13vw, 8.5rem);
+        line-height: 0.86;
+        margin: 0;
+        letter-spacing: -0.02em;
+      }
+      .hero h1 span {
+        display: block;
+        font-size: 0.4em;
+        letter-spacing: 0.32em;
+        margin-top: 0.35em;
+        font-family: var(--body);
+        font-weight: 700;
+      }
+      .hero p {
+        margin: 18px 0 0;
+        font-size: clamp(1.05rem, 2.6vw, 1.5rem);
+        font-weight: 500;
+        max-width: 30ch;
+      }
+      .sign {
+        background: var(--ink);
+        color: var(--yellow);
+        font-family: var(--display);
+        font-size: clamp(2.4rem, 9vw, 5.5rem);
+        line-height: 1;
+        padding: 0.14em 0.3em 0.18em;
+        border-radius: 14px;
+        transform: rotate(-4deg);
+        white-space: nowrap;
+        box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.25);
+      }
+      .sign small {
+        display: block;
+        font-family: var(--body);
+        font-weight: 700;
+        font-size: 0.2em;
+        text-align: center;
+        letter-spacing: 0.04em;
+        color: var(--on-yellow);
+        background: var(--yellow);
+        margin: 0.4em -0.9em -0.2em;
+        padding: 0.3em 0;
+        border-radius: 0 0 10px 10px;
+        display: none;
+      }
+      @media (max-width: 560px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .sign {
+          justify-self: start;
+        }
+      }
 
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;gap:8px;overflow-x:auto;padding:10px clamp(14px,4vw,56px);scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav button{flex:none;font:inherit;font-weight:700;font-size:.95rem;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-nav button[aria-pressed="true"]{background:var(--ink);color:var(--yellow)}
-nav button:focus-visible,.cta:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+      nav {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 20;
+        background: var(--bg);
+        border-bottom: 2px solid var(--ink);
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 10px clamp(14px, 4vw, 56px);
+        scrollbar-width: none;
+      }
+      nav::-webkit-scrollbar {
+        display: none;
+      }
+      nav button {
+        flex: none;
+        font: inherit;
+        font-weight: 700;
+        font-size: 0.95rem;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 2px solid var(--ink);
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      nav button[aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--yellow);
+      }
+      nav button:focus-visible,
+      .cta:focus-visible {
+        outline: 3px solid var(--red);
+        outline-offset: 2px;
+      }
 
-main{max-width:1080px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 40px}
-.group{margin-bottom:44px}
-.group h2{font-family:var(--display);font-size:clamp(1.7rem,5vw,2.6rem);margin:0 0 4px;line-height:1.1}
-.group .note{margin:0 0 14px;color:var(--mute);font-size:.95rem}
-.list{display:grid;grid-template-columns:repeat(2,1fr);column-gap:44px}
-@media(max-width:760px){.list{grid-template-columns:1fr}}
-.item{padding:12px 0;border-bottom:1px dashed var(--line)}
-.row{display:flex;align-items:baseline;gap:8px}
-.name{font-weight:700;font-size:1.08rem}
-.dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px);min-width:12px}
-.price{font-family:var(--display);font-size:1.15rem;background:var(--yellow);color:var(--on-yellow);padding:1px 10px;border-radius:6px;white-space:nowrap}
-.price.ask{background:transparent;color:var(--mute);font-family:var(--body);font-weight:500;font-size:.88rem;padding:0}
-.desc{margin:2px 0 0;color:var(--mute);font-size:.93rem;max-width:52ch}
-.new{font-size:.75rem;font-weight:700;background:var(--red);color:#fff;padding:2px 8px;border-radius:5px;margin-left:8px;vertical-align:2px}
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 28px clamp(16px, 4vw, 40px) 40px;
+      }
+      .group {
+        margin-bottom: 44px;
+      }
+      .group h2 {
+        font-family: var(--display);
+        font-size: clamp(1.7rem, 5vw, 2.6rem);
+        margin: 0 0 4px;
+        line-height: 1.1;
+      }
+      .group .note {
+        margin: 0 0 14px;
+        color: var(--mute);
+        font-size: 0.95rem;
+      }
+      .list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 44px;
+      }
+      .list.col {
+        display: block;
+        column-count: 2;
+        column-gap: 44px;
+      }
+      .list.col .item {
+        break-inside: avoid;
+      }
+      @media (max-width: 760px) {
+        .list {
+          grid-template-columns: 1fr;
+        }
+        .list.col {
+          column-count: 1;
+        }
+      }
+      .item {
+        padding: 12px 0;
+        border-bottom: 1px dashed var(--line);
+      }
+      .row {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .name {
+        font-weight: 700;
+        font-size: 1.08rem;
+      }
+      .dots {
+        flex: 1;
+        border-bottom: 2px dotted var(--line);
+        transform: translateY(-4px);
+        min-width: 12px;
+      }
+      .price {
+        font-family: var(--display);
+        font-size: 1.15rem;
+        background: var(--yellow);
+        color: var(--on-yellow);
+        padding: 1px 10px;
+        border-radius: 6px;
+        white-space: nowrap;
+      }
+      .price.ask {
+        background: transparent;
+        color: var(--mute);
+        font-family: var(--body);
+        font-weight: 500;
+        font-size: 0.88rem;
+        padding: 0;
+      }
+      .desc {
+        margin: 2px 0 0;
+        color: var(--mute);
+        font-size: 0.93rem;
+        max-width: 52ch;
+      }
+      .new {
+        font-size: 0.75rem;
+        font-weight: 700;
+        background: var(--red);
+        color: #fff;
+        padding: 2px 8px;
+        border-radius: 5px;
+        margin-left: 8px;
+        vertical-align: 2px;
+      }
 
-footer{background:var(--ink);color:#f4f2ea;padding:36px clamp(18px,5vw,56px) 44px}
-footer .in{max-width:1080px;margin:0 auto;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-footer h3{font-family:var(--display);color:var(--yellow);font-size:1.3rem;margin:0 0 6px}
-footer p{margin:0;color:#c9c7bd}
-.cta{display:inline-block;margin:10px 8px 0 0;background:var(--yellow);color:#1d1d1b;font-weight:700;padding:10px 20px;border-radius:999px;text-decoration:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-<header class="hero">
-  <div>
-    <h1>MOSH<span>BURGER</span></h1>
-    <p>Sahile yakın, gece gündüz açık.</p>
-  </div>
-  <div class="sign" aria-label="Yirmi dört saat, yedi gün açık">24/7</div>
-</header>
+      footer {
+        background: var(--ink);
+        color: #f4f2ea;
+        padding: 36px clamp(18px, 5vw, 56px) 44px;
+      }
+      footer .in {
+        max-width: 1080px;
+        margin: 0 auto;
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+      footer h3 {
+        font-family: var(--display);
+        color: var(--yellow);
+        font-size: 1.3rem;
+        margin: 0 0 6px;
+      }
+      footer p {
+        margin: 0;
+        color: #c9c7bd;
+      }
+      .cta {
+        display: inline-block;
+        margin: 10px 8px 0 0;
+        background: var(--yellow);
+        color: #1d1d1b;
+        font-weight: 700;
+        padding: 10px 20px;
+        border-radius: 999px;
+        text-decoration: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <h1>MOSH<span>BURGER</span></h1>
+      </div>
+      <div class="sign" aria-label="Yirmi dört saat, yedi gün açık">24/7</div>
+    </header>
 
-<nav id="tabs" aria-label="Menü kategorileri"></nav>
-<main id="menu"></main>
+    <nav id="tabs" aria-label="Menü kategorileri"></nav>
+    <main id="menu"></main>
 
-<footer>
-  <div class="in">
-    <div><h3>Mosh Burger</h3><p>Her gün, günün her saati açık.</p></div>
-    <div><h3>Adres</h3><p>Taşliman Mah. Barbaros Cd. No:50/A<br>77300 Çınarcık / Yalova</p><a class="cta" href="https://www.google.com/maps/search/?api=1&query=Mosh+Burger+Çınarcık+Barbaros+Cd+No+50" target="_blank" rel="noopener">Yol tarifi al</a></div>
-    <div><h3>Sipariş</h3><p>0226 245 53 77</p><a class="cta" href="tel:+902262455377">Hemen ara</a><a class="cta" href="#menu">Menüye dön</a></div>
-  </div>
-</footer>
+    <footer>
+      <div class="in">
+        <div>
+          <h3>Mosh Burger</h3>
+          <p>Her gün, günün her saati açık.</p>
+        </div>
+        <div>
+          <h3>Adres</h3>
+          <p>Taşliman Mah. Barbaros Cd. No:50/A<br />77300 Çınarcık / Yalova</p>
+          <a
+            class="cta"
+            href="https://www.google.com/maps/search/?api=1&query=Mosh+Burger+Çınarcık+Barbaros+Cd+No+50"
+            target="_blank"
+            rel="noopener"
+            >Yol tarifi al</a
+          >
+        </div>
+        <div>
+          <h3>Sipariş</h3>
+          <p>0226 245 53 77</p>
+          <a class="cta" href="tel:+902262455377">Hemen ara</a
+          ><a class="cta" href="#menu">Menüye dön</a>
+        </div>
+      </div>
+    </footer>
 
-<script>
-const ASK="Fiyat için sorunuz";
-const M=[
-{id:"burger",t:"Burgerler",n:"Burgerler kıvırcık, domates, turşu ve patates ile servis edilir.",i:[
-["Hamburger",350,"100gr dana burger, kıvırcık, domates, turşu, patates"],
-["Double Hamburger",420,"200gr dana burger, acı sos, kıvırcık, domates, turşu, patates"],
-["Cheese Burger",370,"100gr dana burger, cheddar peyniri, kıvırcık, domates, turşu"],
-["Double Cheese Burger",450,"200gr dana burger, cheddar peyniri, kıvırcık, domates, turşu"],
-["Tavuk Burger",270,"90gr tavuk burger, kıvırcık, domates, turşu"],
-["Double Tavuk Burger",320,"180gr tavuk burger, kıvırcık, domates, turşu"],
-["Kaşarlı Tavuk Burger",290,"90gr tavuk burger, kaşar peyniri, kıvırcık, domates, turşu"],
-["Kaşarlı Double Tavuk Burger",350,"180gr tavuk burger, kaşar peyniri, kıvırcık, domates"],
-["Çıtır Pane Burger",300,"Çıtır pane, marul, domates, turşu, özel sos",1],
-["Islak Burger",130,"50gr dana burger, özel ıslak sos"],
-["Mosh Burger",480,"200gr dana burger, kaşar peyniri, kıvırcık, domates, turşu"],
-["Mosh Class Burger",500,"200gr dana burger, dana jambon, tavuk jambon, salam, cheddar peyniri"],
-["Mosh Lucky",530,"200gr dana burger, pastırma, karamelize soğan, cheddar peyniri"],
-["Etobur Burger",530,"200gr dana burger, dana jambon, et parçaları, cheddar peyniri"],
-["Meksikan Burger",360,"200gr dana burger, acı sos, kıvırcık, domates, turşu"],
-["Double Meksikan Burger",430,"200gr dana burger, acı sos, kıvırcık, domates, turşu"]]},
-{id:"sandvic",t:"Sandviçler",n:"Taptaze hazırlanır.",i:[
-["Patso",150,"Patates kızartması, ketçap, mayonez, turşu"],
-["Kaşarlı Patso",180,"Patates kızartması, kaşar peyniri, ketçap, mayonez, turşu"],
-["S. Kaşarlı Patso",230,"Cheddarlı peynirli patates kızartması, ketçap, mayonez, turşu"],
-["Chedarlı Patso",190,"Cheddarlı peynir, patates kızartması, ketçap, mayonez, turşu"],
-["Gorali",230,"Amerikan salatası, sosis, patates kızartması, ketçap, mayonez, turşu"],
-["Sosisli Patso",210,"Patates kızartması, sosis, ketçap, mayonez, turşu"],
-["Klasik Sosisli",150,"Sosisli sandviç"],
-["Soğuk Sandviç",220,"Kaşar peynirli salam, amerikan salatası, domates, kıvırcık"],
-["Köfte Sandviç",280,"Kıvırcık, domates, turşu, patates"],
-["Kaşarlı Köfte Sandviç",310,"Kaşar peyniri, kıvırcık, domates, turşu, patates"],
-["Kumru Sandviç",250,"Salam, sosis, sucuk, kaşar peyniri, patates"],
-["Tavuk Sandviç",250,"Sosis, tavuk, kıvırcık, domates, turşu, patates"],
-["Kaşarlı Tavuk Sandviç",270,"Kaşar peyniri, sosis, tavuk, kıvırcık, domates, turşu, patates"],
-["Pane Patso",240,"Tavuk pane, kıvırcık, domates, turşu, patates"],
-["Mosh Karışık Sandviç",300,"Sosis, salam, sucuk, kaşar peyniri, kıvırcık, domates, turşu, patates"]]},
-{id:"tost",t:"Tostlar",n:"",i:[
-["Kaşarlı Tost",170],["Karışık Tost",190],["Sucuklu Tost",170],["Ayvalık Tostu",280],["Yengen Tost",220],["Mosh Tost",300]]},
-{id:"ana",t:"Ana Yemekler",n:"Pilav, amerikan salatası, yeşillik ve patates ile servis edilir.",i:[
-["Izgara Köfte",500,"10 adet köfte"],["Soslu Tavuk Izgara",420,"Özel soslu tavuk"],["Köri Soslu Tavuk",460,"Köri soslu tavuk"],["Mosh Karışık Tabak",550,"Soslu tavuk ve köfte, sos"]]},
-{id:"baslangic",t:"Başlangıçlar",n:"",i:[
-["Combo Basket",450,"Soğan halkası, çıtır tavuk, sosis, patates ve soslar"],
-["Çıtır Tavuk Tabağı",300,"Çıtır tavuk parçaları, patates ve soslar"],
-["Sosis Tabağı",250,"Sosis, patates ve soslar"],
-["Orta Boy Patates",170],["Büyük Boy Patates",200],["Soğan Halkası",270]]},
-{id:"soguk",t:"Soğuk İçecekler",n:"",i:[
-["Coca Cola",100],["Zero Cola",100],["Fanta",100],["Sprite",100],["Fuse Tea Çeşitleri",100],["Cappy Meyve Suyu Çeşitleri",100],["Niğde Gazozu",70],["Sade Soda",50],["Meyveli Soda",70],["Ayran",60],["1 lt Coca Cola",160],["1 lt Fanta",160]]},
-{id:"sicak",t:"Sıcak İçecekler",n:"",i:[["Çay",30],["Fincan Çay",60],["Nescafe",80],["Türk Kahvesi",80]]}
-];
-const tabs=document.getElementById("tabs"),menu=document.getElementById("menu");
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function price(p){return typeof p==="number"?`<span class="price">${p} ₺</span>`:`<span class="price ask">${p}</span>`}
-function render(filter){
-  menu.innerHTML=M.filter(g=>filter==="all"||g.id===filter).map(g=>`
-  <section class="group" id="${g.id}"><h2>${g.t}</h2>${g.n?`<p class="note">${g.n}</p>`:""}
-  <div class="list">${g.i.map(x=>`<div class="item"><div class="row"><span class="name">${esc(x[0])}${x[3]?'<span class="new">Yeni</span>':""}</span><span class="dots"></span>${price(x[1])}</div>${x[2]?`<p class="desc">${esc(x[2])}</p>`:""}</div>`).join("")}</div></section>`).join("");
-}
-function setTab(id){
-  tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.id===id)));
-  render(id);
-}
-tabs.innerHTML=[["all","Tümü"],...M.map(g=>[g.id,g.t])].map(([id,t])=>`<button type="button" data-id="${id}" aria-pressed="${id==="all"}">${t}</button>`).join("");
-tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b){setTab(b.dataset.id);window.scrollTo({top:document.querySelector("nav").offsetTop,behavior:"smooth"})}});
-render("all");
-</script>
-</body>
+    <script>
+      const ASK = "Fiyat için sorunuz";
+      const M = [
+        {
+          id: "burger",
+          t: "Burgerler",
+          n: "Burgerler kıvırcık, domates, turşu ve patates ile servis edilir.",
+          i: [
+            [
+              "Hamburger",
+              350,
+              "100gr dana burger, kıvırcık, domates, turşu, patates",
+            ],
+            [
+              "Double Hamburger",
+              420,
+              "200gr dana burger, acı sos, kıvırcık, domates, turşu, patates",
+            ],
+            [
+              "Cheese Burger",
+              370,
+              "100gr dana burger, cheddar peyniri, kıvırcık, domates, turşu",
+            ],
+            [
+              "Double Cheese Burger",
+              450,
+              "200gr dana burger, cheddar peyniri, kıvırcık, domates, turşu",
+            ],
+            [
+              "Tavuk Burger",
+              270,
+              "90gr tavuk burger, kıvırcık, domates, turşu",
+            ],
+            [
+              "Double Tavuk Burger",
+              320,
+              "180gr tavuk burger, kıvırcık, domates, turşu",
+            ],
+            [
+              "Kaşarlı Tavuk Burger",
+              290,
+              "90gr tavuk burger, kaşar peyniri, kıvırcık, domates, turşu",
+            ],
+            [
+              "Kaşarlı Double Tavuk Burger",
+              350,
+              "180gr tavuk burger, kaşar peyniri, kıvırcık, domates",
+            ],
+            [
+              "Çıtır Pane Burger",
+              300,
+              "Çıtır pane, marul, domates, turşu, özel sos",
+              1,
+            ],
+            ["Islak Burger", 130, "50gr dana burger, özel ıslak sos"],
+            [
+              "Mosh Burger",
+              480,
+              "200gr dana burger, kaşar peyniri, kıvırcık, domates, turşu",
+            ],
+            [
+              "Mosh Class Burger",
+              500,
+              "200gr dana burger, dana jambon, tavuk jambon, salam, cheddar peyniri",
+            ],
+            [
+              "Mosh Lucky",
+              530,
+              "200gr dana burger, pastırma, karamelize soğan, cheddar peyniri",
+            ],
+            [
+              "Etobur Burger",
+              530,
+              "200gr dana burger, dana jambon, et parçaları, cheddar peyniri",
+            ],
+            [
+              "Meksikan Burger",
+              360,
+              "200gr dana burger, acı sos, kıvırcık, domates, turşu",
+            ],
+            [
+              "Double Meksikan Burger",
+              430,
+              "200gr dana burger, acı sos, kıvırcık, domates, turşu",
+            ],
+          ],
+        },
+        {
+          id: "sandvic",
+          t: "Sandviçler",
+          n: "Taptaze hazırlanır.",
+          i: [
+            ["Patso", 150, "Patates kızartması, ketçap, mayonez, turşu"],
+            [
+              "Kaşarlı Patso",
+              180,
+              "Patates kızartması, kaşar peyniri, ketçap, mayonez, turşu",
+            ],
+            [
+              "S. Kaşarlı Patso",
+              230,
+              "Cheddarlı peynirli patates kızartması, ketçap, mayonez, turşu",
+            ],
+            [
+              "Chedarlı Patso",
+              190,
+              "Cheddarlı peynir, patates kızartması, ketçap, mayonez, turşu",
+            ],
+            [
+              "Gorali",
+              230,
+              "Amerikan salatası, sosis, patates kızartması, ketçap, mayonez, turşu",
+            ],
+            [
+              "Sosisli Patso",
+              210,
+              "Patates kızartması, sosis, ketçap, mayonez, turşu",
+            ],
+            ["Klasik Sosisli", 150, "Sosisli sandviç"],
+            [
+              "Soğuk Sandviç",
+              220,
+              "Kaşar peynirli salam, amerikan salatası, domates, kıvırcık",
+            ],
+            ["Köfte Sandviç", 280, "Kıvırcık, domates, turşu, patates"],
+            [
+              "Kaşarlı Köfte Sandviç",
+              310,
+              "Kaşar peyniri, kıvırcık, domates, turşu, patates",
+            ],
+            [
+              "Kumru Sandviç",
+              250,
+              "Salam, sosis, sucuk, kaşar peyniri, patates",
+            ],
+            [
+              "Tavuk Sandviç",
+              250,
+              "Sosis, tavuk, kıvırcık, domates, turşu, patates",
+            ],
+            [
+              "Kaşarlı Tavuk Sandviç",
+              270,
+              "Kaşar peyniri, sosis, tavuk, kıvırcık, domates, turşu, patates",
+            ],
+            [
+              "Pane Patso",
+              240,
+              "Tavuk pane, kıvırcık, domates, turşu, patates",
+            ],
+            [
+              "Mosh Karışık Sandviç",
+              300,
+              "Sosis, salam, sucuk, kaşar peyniri, kıvırcık, domates, turşu, patates",
+            ],
+          ],
+        },
+        {
+          id: "tost",
+          t: "Tostlar",
+          n: "",
+          i: [
+            ["Kaşarlı Tost", 170],
+            ["Karışık Tost", 190],
+            ["Sucuklu Tost", 170],
+            ["Ayvalık Tostu", 280],
+            ["Yengen Tost", 220],
+            ["Mosh Tost", 300],
+          ],
+        },
+        {
+          id: "ana",
+          t: "Ana Yemekler",
+          n: "Pilav, amerikan salatası, yeşillik ve patates ile servis edilir.",
+          i: [
+            ["Izgara Köfte", 500, "10 adet köfte"],
+            ["Soslu Tavuk Izgara", 420, "Özel soslu tavuk"],
+            ["Köri Soslu Tavuk", 460, "Köri soslu tavuk"],
+            ["Mosh Karışık Tabak", 550, "Soslu tavuk ve köfte, sos"],
+          ],
+        },
+        {
+          id: "baslangic",
+          t: "Başlangıçlar",
+          n: "",
+          i: [
+            [
+              "Combo Basket",
+              450,
+              "Soğan halkası, çıtır tavuk, sosis, patates ve soslar",
+            ],
+            [
+              "Çıtır Tavuk Tabağı",
+              300,
+              "Çıtır tavuk parçaları, patates ve soslar",
+            ],
+            ["Sosis Tabağı", 250, "Sosis, patates ve soslar"],
+            ["Orta Boy Patates", 170],
+            ["Büyük Boy Patates", 200],
+            ["Soğan Halkası", 270],
+          ],
+        },
+        {
+          id: "soguk",
+          t: "Soğuk İçecekler",
+          n: "",
+          col: 1,
+          i: [
+            ["Coca Cola", 100],
+            ["Zero Cola", 100],
+            ["1 lt Coca Cola", 160],
+            ["Fanta", 100],
+            ["1 lt Fanta", 160],
+            ["Sprite", 100],
+            ["Fuse Tea Çeşitleri", 100],
+            ["Cappy Meyve Suyu Çeşitleri", 100],
+            ["Niğde Gazozu", 70],
+            ["Sade Soda", 50],
+            ["Meyveli Soda", 70],
+            ["Ayran", 60],
+          ],
+        },
+        {
+          id: "sicak",
+          t: "Sıcak İçecekler",
+          n: "",
+          i: [
+            ["Çay", 30],
+            ["Fincan Çay", 60],
+            ["Nescafe", 80],
+            ["Türk Kahvesi", 80],
+          ],
+        },
+      ];
+      const tabs = document.getElementById("tabs"),
+        menu = document.getElementById("menu");
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      function price(p) {
+        return typeof p === "number"
+          ? `<span class="price">${p} ₺</span>`
+          : `<span class="price ask">${p}</span>`;
+      }
+      function render(filter) {
+        menu.innerHTML = M.filter((g) => filter === "all" || g.id === filter)
+          .map(
+            (g) => `
+  <section class="group" id="${g.id}"><h2>${g.t}</h2>${g.n ? `<p class="note">${g.n}</p>` : ""}
+  <div class="list${g.col ? " col" : ""}">${g.i.map((x) => `<div class="item"><div class="row"><span class="name">${esc(x[0])}${x[3] ? '<span class="new">Yeni</span>' : ""}</span><span class="dots"></span>${price(x[1])}</div>${x[2] ? `<p class="desc">${esc(x[2])}</p>` : ""}</div>`).join("")}</div></section>`,
+          )
+          .join("");
+      }
+      function setTab(id) {
+        tabs
+          .querySelectorAll("button")
+          .forEach((b) =>
+            b.setAttribute("aria-pressed", String(b.dataset.id === id)),
+          );
+        render(id);
+      }
+      tabs.innerHTML = [["all", "Tümü"], ...M.map((g) => [g.id, g.t])]
+        .map(
+          ([id, t]) =>
+            `<button type="button" data-id="${id}" aria-pressed="${id === "all"}">${t}</button>`,
+        )
+        .join("");
+      tabs.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (b) {
+          setTab(b.dataset.id);
+          window.scrollTo({
+            top: document.querySelector("nav").offsetTop,
+            behavior: "smooth",
+          });
+        }
+      });
+      render("all");
+    </script>
+  </body>
 </html>
